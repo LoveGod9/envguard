@@ -11,6 +11,9 @@ const PATTERNS: RegExp[] = [
   /import\.meta\.env\.([A-Za-z_][A-Za-z0-9_]*)/g,
 ];
 
+// const { A, B: renamed, C = "x" } = process.env
+const DESTRUCTURE = /\{([^}]*)\}\s*=\s*(?:process\.env|import\.meta\.env)\b/g;
+
 // Built-ins that are set by runtimes, not by the user.
 const BUILTINS = new Set(["NODE_ENV", "MODE", "DEV", "PROD", "SSR", "BASE_URL"]);
 
@@ -18,6 +21,12 @@ export function extractVars(source: string): string[] {
   const found = new Set<string>();
   for (const re of PATTERNS) {
     for (const m of source.matchAll(re)) found.add(m[1]);
+  }
+    for (const m of source.matchAll(DESTRUCTURE)) {
+    for (const part of m[1].split(",")) {
+      const name = part.trim().split(/[:=]/)[0].trim();
+      if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) found.add(name);
+    }
   }
   return [...found].filter((v) => !BUILTINS.has(v));
 }

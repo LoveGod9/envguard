@@ -21,3 +21,8 @@ test("detects an AWS key", () => {
 test("no false positive on normal code", () => {
   assert.equal(scanText("x.ts", "const a = 1;").length, 0);
 });
+
+test("extracts destructured env vars", () => {
+  const src = `const { A, B: renamed, C = "x" } = process.env; const { VITE_X } = import.meta.env;`;
+  assert.deepEqual(extractVars(src).sort(), ["A", "B", "C", "VITE_X"]);
+});
