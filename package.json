@@ -15,6 +15,10 @@
   },
   "keywords": ["env", "dotenv", "cli", "ci", "secrets", "environment-variables"],
   "license": "MIT",
+  "author": "Tatenda Lance Ganyani",
+  "repository": { "type": "git", "url": "git+https://github.com/LoveGod9/envguard.git" },
+  "homepage": "https://github.com/LoveGod9/envguard#readme",
+  "bugs": { "url": "https://github.com/LoveGod9/envguard/issues" },
   "engines": { "node": ">=18" },
   "devDependencies": {
     "@types/node": "^20.11.0",
