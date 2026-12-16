@@ -24,6 +24,23 @@ test("detects a Google API key", () => {
   assert.equal(f[0].rule, "Google API key");
 });
 
+test("detects a Google API key ending in a hyphen", () => {
+  // Built by concatenation so no key-shaped literal lands in the repo.
+  const key = "AIza" + "A".repeat(34) + "-";
+  const f = scanText("x.ts", `const k = '${key}';`);
+  assert.equal(f.length, 1);
+  assert.equal(f[0].rule, "Google API key");
+});
+
+test("does not match an over-long Google API key run", () => {
+  // 36 characters after the prefix: longer than a real key, so no finding.
+  const overLong = "AIza" + "A".repeat(36);
+  assert.equal(scanText("x.ts", `const k = '${overLong}';`).length, 0);
+  // A hyphen followed by more key characters is part of a longer run too.
+  const dashRun = "AIza" + "A".repeat(34) + "-a";
+  assert.equal(scanText("x.ts", `const k = '${dashRun}';`).length, 0);
+});
+
 test("no false positive on normal code", () => {
   assert.equal(scanText("x.ts", "const a = 1;").length, 0);
 });
