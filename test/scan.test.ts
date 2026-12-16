@@ -18,6 +18,12 @@ test("detects an AWS key", () => {
   assert.equal(f[0].rule, "AWS access key ID");
 });
 
+test("detects a Google API key", () => {
+  const f = scanText("x.ts", "const k = 'AIzaSyD1234567890abcdefghijklmnopqrstuv';");
+  assert.equal(f.length, 1);
+  assert.equal(f[0].rule, "Google API key");
+});
+
 test("no false positive on normal code", () => {
   assert.equal(scanText("x.ts", "const a = 1;").length, 0);
 });
