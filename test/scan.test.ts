@@ -19,7 +19,8 @@ test("detects an AWS key", () => {
 });
 
 test("detects a Google API key", () => {
-  const f = scanText("x.ts", "const k = 'AIzaSyD1234567890abcdefghijklmnopqrstuv';");
+  const fakeGoogleKey = "AIza" + "SyD12345678901234567890123456789012";
+  const f = scanText("x.ts", `const k = '${fakeGoogleKey}';`);
   assert.equal(f.length, 1);
   assert.equal(f[0].rule, "Google API key");
 });
