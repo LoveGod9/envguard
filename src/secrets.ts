@@ -14,6 +14,7 @@ export const SECRET_RULES: { name: string; re: RegExp }[] = [
   { name: "Slack token", re: /\bxox[baprs]-[0-9A-Za-z-]{10,}\b/ },
   { name: "Private key block", re: /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/ },
   { name: "Anthropic API key", re: /\bsk-ant-[A-Za-z0-9_-]{20,}\b/ },
+  { name: "Google API key", re: /\bAIza[0-9A-Za-z_-]{35}\b/ },
 ];
 
 export function scanText(file: string, text: string): SecretFinding[] {
