@@ -36,6 +36,44 @@ Exit code is `1` if anything is found, `0` otherwise, so it drops straight into 
 - run: npx envguard
 ```
 
+## Monorepos
+
+Run envguard once per package from the repository root. Each scan compares
+the code in that directory with its own `.env.example`. A variable used by
+`web` cannot hide an unused entry in `api`.
+
+```bash
+npx envguard ./packages/web
+npx envguard ./packages/api
+```
+
+The `--example` path is relative to the scanned directory. For example,
+`npx envguard ./packages/api --example .env.sample` reads
+`packages/api/.env.sample`.
+
+For GitHub Actions, install envguard as a dev dependency at the root and
+commit the npm lockfile. This matrix reports both results even if one
+package fails. Replace `web` and `api` with your package directories.
+
+```yaml
+name: Check package environments
+on: [push, pull_request]
+jobs:
+  envguard:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [web, api]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx envguard ./packages/${{ matrix.package }}
+```
+
 ## What it checks
 
 | Check | Meaning |
