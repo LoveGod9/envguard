@@ -1,5 +1,5 @@
 {
-  "name": "envguard",
+  "name": "@tatendalanceganyani/envguard",
   "version": "0.1.0",
   "description": "Catch missing, unused, and leaked environment variables before they break your deploy.",
   "type": "module",
@@ -15,6 +15,7 @@
   },
   "keywords": ["env", "dotenv", "cli", "ci", "secrets", "environment-variables"],
   "license": "MIT",
+  "publishConfig": { "access": "public" },
   "author": "Tatenda Lance Ganyani",
   "repository": { "type": "git", "url": "git+https://github.com/LoveGod9/envguard.git" },
   "homepage": "https://github.com/LoveGod9/envguard#readme",

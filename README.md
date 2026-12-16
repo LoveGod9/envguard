@@ -7,9 +7,9 @@ Catch missing, unused, and leaked environment variables **before** they break yo
 ## Install
 
 ```bash
-npm install --save-dev envguard
+npm install --save-dev @tatendalanceganyani/envguard
 # or run once
-npx envguard
+npx @tatendalanceganyani/envguard
 ```
 
 ## Usage
@@ -49,7 +49,7 @@ Scanned: `.js .jsx .ts .tsx .mjs .cjs .vue .svelte`. Ignored: `node_modules`, `.
 ## Programmatic API
 
 ```ts
-import { check } from "envguard";
+import { check } from "@tatendalanceganyani/envguard";
 const result = check("./my-project");
 console.log(result.missing, result.unused, result.secrets);
 ```
