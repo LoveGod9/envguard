@@ -4,6 +4,8 @@ Catch missing, unused, and leaked environment variables **before** they break yo
 
 `.env` drift between laptops, CI, and hosting is a classic cause of "works on my machine". envguard scans your source for `process.env.X` / `import.meta.env.X`, compares it with your `.env.example`, and fails your CI if they disagree or a secret is committed.
 
+[![npm](https://img.shields.io/npm/v/@tatendalanceganyani/envguard)](https://www.npmjs.com/package/@tatendalanceganyani/envguard)
+
 ## Install
 
 ```bash
