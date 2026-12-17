@@ -51,9 +51,15 @@ The `--example` path is relative to the scanned directory. For example,
 `npx envguard ./packages/api --example .env.sample` reads
 `packages/api/.env.sample`.
 
-For GitHub Actions, install envguard as a dev dependency at the root and
-commit the npm lockfile. This matrix reports both results even if one
-package fails. Replace `web` and `api` with your package directories.
+For GitHub Actions, install envguard at the repository root and commit
+the updated `package.json` and `package-lock.json`:
+
+```bash
+npm install --save-dev @tatendalanceganyani/envguard
+```
+
+This matrix reports both results even if one package fails. Replace
+`web` and `api` with your package directories.
 
 ```yaml
 name: Check package environments
