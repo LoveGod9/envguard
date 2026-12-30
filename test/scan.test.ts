@@ -1,11 +1,27 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { extractVars } from "../src/scan.js";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { extractVars, scanDir } from "../src/scan.js";
 import { scanText } from "../src/secrets.js";
 
 test("extracts process.env and import.meta.env vars", () => {
   const src = `const a = process.env.API_URL; const b = process.env["DB_URL"]; const c = import.meta.env.VITE_KEY;`;
   assert.deepEqual(extractVars(src).sort(), ["API_URL", "DB_URL", "VITE_KEY"]);
+});
+
+test("scans env usage in Svelte scripts and Astro frontmatter", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "envguard-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const svelte = join(dir, "App.svelte");
+  const astro = join(dir, "Page.astro");
+  writeFileSync(svelte, "<script>const api = import.meta.env.VITE_API_URL;</script>");
+  writeFileSync(astro, "---\nconst site = import.meta.env.PUBLIC_SITE_URL;\n---\n");
+
+  const usage = scanDir(dir);
+  assert.deepEqual(usage.get("VITE_API_URL"), [svelte]);
+  assert.deepEqual(usage.get("PUBLIC_SITE_URL"), [astro]);
 });
 
 test("ignores runtime built-ins", () => {

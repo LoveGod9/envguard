@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, extname } from "node:path";
 
 const IGNORE_DIRS = new Set(["node_modules", ".git", "dist", "build", ".next", ".netlify", "coverage"]);
-const EXTENSIONS = new Set([".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".vue", ".svelte"]);
+const EXTENSIONS = new Set([".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".vue", ".svelte", ".astro"]);
 
 // process.env.FOO, process.env["FOO"], import.meta.env.FOO
 const PATTERNS: RegExp[] = [
