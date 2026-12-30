@@ -46,7 +46,7 @@ Exit code is `1` if anything is found, `0` otherwise, so it drops straight into 
 | Unused | Variable in `.env.example` that no code reads |
 | Secrets | Likely API keys/tokens committed in source files |
 
-Scanned: `.js .jsx .ts .tsx .mjs .cjs .vue .svelte`. Ignored: `node_modules`, `.git`, `dist`, `build`, `.next`.
+Scanned: `.js .jsx .ts .tsx .mjs .cjs .vue .svelte .astro`. Ignored: `node_modules`, `.git`, `dist`, `build`, `.next`.
 
 ## Programmatic API
 
